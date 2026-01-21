@@ -2,7 +2,16 @@
 
 # RAG Knowledge System - Installation Script
 
+# Get the directory where this script is located
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# Get the project root (parent of scripts directory)
+PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
+
+# Change to project root directory
+cd "$PROJECT_ROOT" || exit 1
+
 echo "🚀 Installing RAG Knowledge System..."
+echo "📂 Project directory: $PROJECT_ROOT"
 echo ""
 
 # Check Python version
