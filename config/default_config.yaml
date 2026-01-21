@@ -1,0 +1,61 @@
+ollama:
+  base_url: http://localhost:11434
+  chat_model: llama3.1:8b
+  embedding_model: nomic-embed-text  # High-quality embeddings
+  temperature: 0.7
+  context_window: 4096
+
+vector_store:
+  type: chromadb
+  persist_directory: ./data/vector_store
+  collection_name: knowledge_base
+  enable_deduplication: true
+
+chunking:
+  chunk_size: 1000  # Balanced: not too small, not too large
+  chunk_overlap: 200
+  strategy: structure_aware  # Respects headings, paragraphs, code blocks
+
+retrieval:
+  top_k: 5
+  similarity_threshold: 0.7
+  hybrid_search: true  # Enable vector + keyword search
+  hybrid_weights:
+    vector: 0.7  # 70% vector similarity
+    keyword: 0.3  # 30% BM25 keyword matching
+  
+preprocessing:
+  remove_headers_footers: true
+  detect_toc: true
+  preserve_code_blocks: true
+  handle_math_formulas: true
+
+conversational_memory:
+  enabled: true
+  max_exchanges: 10  # Keep last 10 Q&A pairs
+  summarize_after: 20  # Summarize when history exceeds 20 exchanges
+
+query_classification:
+  enabled: true
+  auto_web_search_for_temporal: true  # Auto-trigger web search for temporal queries
+
+batch_processing:
+  enabled: true
+  max_workers: 4  # Parallel processing threads
+  batch_size: 10  # Process 10 docs at a time
+  
+web_search:
+  enabled: true
+  provider: duckduckgo  # duckduckgo, serper, brave
+  max_results: 3
+  trigger_on_low_confidence: true
+  confidence_threshold: 0.6
+
+logging:
+  level: INFO  # DEBUG, INFO, WARNING, ERROR
+  file: ./logs/app.log
+  console: true
+  
+ui:
+  streamlit_port: 8501
+  theme: dark
